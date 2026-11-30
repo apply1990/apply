@@ -1,0 +1,1089 @@
+/* =====================================================
+   APPLY - صفحه آیپدها
+   انیمیشن‌ها: خط افق طلایی، چرخش هاله، مدار تراشه، پرده نوری، لغزنده اندازه
+===================================================== */
+
+.ip {
+    --gold: #E8CD79;
+    --gold-2: #F3D77E;
+    --gold-deep: #B58A2B;
+    --ink: #050D19;
+    --panel: linear-gradient(160deg, rgba(16, 35, 61, .92), rgba(6, 15, 29, .96));
+    --line: rgba(225, 195, 110, .28);
+    --txt: #E9EDF4;
+    --muted: #A9B3C4;
+    --font: var(--font-body, 'Vazirmatn', Tahoma, sans-serif);
+
+    width: min(1200px, 94%);
+    margin: 0 auto 60px;
+    font-family: var(--font);
+    color: var(--txt);
+}
+
+@property --ang {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.ip *, .ip *::before, .ip *::after { box-sizing: border-box; }
+.ip :where(h2, h3, p, ul, dl, dd) { margin: 0; padding: 0; }
+.ip :where(ul) { list-style: none; }
+
+/* ---------- ورود هنگام اسکرول ---------- */
+.rv {
+    opacity: 0;
+    transform: translateY(34px);
+    filter: blur(8px);
+    clip-path: inset(0 0 92% 0 round 24px);
+    transition:
+        opacity .9s ease var(--d, 0s),
+        transform 1s cubic-bezier(.16, 1, .3, 1) var(--d, 0s),
+        filter .9s ease var(--d, 0s),
+        clip-path 1.1s cubic-bezier(.65, 0, .2, 1) var(--d, 0s);
+}
+
+.rv.in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: inset(-40px -40px -40px -40px round 24px);
+}
+
+/* عنوان‌ها: کلمه به کلمه از زیر خط بالا می‌آیند */
+.split .w {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: .12em;
+}
+
+.split .w > span {
+    display: inline-block;
+    transform: translateY(110%) rotate(5deg);
+    transition: transform 1s cubic-bezier(.16, 1, .3, 1) calc(var(--wi) * .09s + var(--d0, 0s));
+}
+
+.split.in .w > span,
+.ip-hero .split.go .w > span { transform: none; }
+
+/* ---------- قهرمان ---------- */
+.ip-hero {
+    position: relative;
+    padding: 30px 10px 20px;
+    text-align: center;
+}
+
+.ip-dust {
+    position: absolute;
+    inset: -40px 0 0;
+    width: 100%;
+    height: calc(100% + 40px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ip-hero > *:not(.ip-dust) { position: relative; z-index: 1; }
+
+.ip-kicker {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(232, 205, 121, .06);
+    animation: ipFade .9s ease .1s both;
+}
+
+.ip-title {
+    margin-top: 14px;
+    font-size: clamp(34px, 6.4vw, 66px);
+    font-weight: 900;
+    line-height: 1.35;
+    color: #F3D77E;
+}
+
+.ip-title .w > span {
+    background-image: linear-gradient(105deg, #B58A2B 0%, #F3D77E 30%, #FFFFFF 50%, #F3D77E 70%, #B58A2B 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: ipSheen 6s ease-in-out 2.2s infinite;
+}
+
+.ip-lead {
+    max-width: 720px;
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 2;
+    animation: ipFade 1s ease .7s both;
+}
+
+@keyframes ipFade  { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes ipSheen { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+
+/* صحنه: دستگاه‌ها از خط افق طلایی بالا می‌آیند */
+.ip-stage {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(24px, 7vw, 90px);
+    min-height: 480px;
+    margin-top: 34px;
+    padding-bottom: 44px;
+    perspective: 1200px;
+}
+
+.ip-horizon {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #F3D77E 25%, #FFFFFF 50%, #F3D77E 75%, transparent);
+    box-shadow: 0 0 24px 3px rgba(232, 205, 121, .55);
+    transform: scaleX(0);
+    animation: ipHorizon 1.5s cubic-bezier(.65, 0, .2, 1) .5s forwards;
+}
+
+.ip-horizon::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 2px;
+    height: 120px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232, 205, 121, .22), transparent 70%);
+    opacity: 0;
+    animation: ipFade 1.5s ease 1.6s forwards;
+}
+
+@keyframes ipHorizon { to { transform: scaleX(1); } }
+
+.ip-dev {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    transform-style: preserve-3d;
+    transition: transform .25s ease-out;
+    transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+    clip-path: inset(100% 0 0 0);
+    animation: ipRise 1.6s cubic-bezier(.16, 1, .3, 1) forwards;
+}
+
+.ip-dev-mini { animation-delay: 1.3s; }
+.ip-dev-pro  { animation-delay: 1.6s; }
+
+@keyframes ipRise {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(-300px -300px -300px -300px); }
+}
+
+.ip-dev img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: auto;
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6));
+    animation: ipFloat 7s ease-in-out infinite;
+}
+
+.ip-dev-mini img { height: clamp(280px, 38vw, 400px); }
+.ip-dev-pro  img { height: clamp(320px, 44vw, 460px); animation-delay: -3s; }
+
+@keyframes ipFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+/* هاله چرخان پشت هر دستگاه */
+.ip-halo {
+    position: absolute;
+    inset: -8% -14%;
+    z-index: 1;
+    border-radius: 50%;
+    background: conic-gradient(from var(--ang), transparent 0 20%, rgba(232, 205, 121, .55) 32%, transparent 45%, rgba(90, 170, 255, .4) 70%, transparent 85%);
+    filter: blur(40px);
+    opacity: .7;
+    animation: ipSpin 9s linear infinite;
+}
+
+.ip-dev-pro .ip-halo { animation-duration: 12s; animation-direction: reverse; }
+
+@keyframes ipSpin { to { --ang: 360deg; } }
+
+.ip-tag {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: -48px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    white-space: nowrap;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(5, 13, 25, .75);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    direction: ltr;
+}
+
+.ip-tag b { font-size: 14px; font-weight: 800; }
+.ip-tag i { font-style: normal; font-size: 12.5px; color: var(--gold); font-weight: 700; }
+
+.ip-scroll {
+    display: block;
+    width: 26px;
+    height: 42px;
+    margin: 18px auto 0;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    opacity: 0;
+    animation: ipFade 1s ease 2.6s forwards;
+}
+
+.ip-scroll span {
+    display: block;
+    width: 4px;
+    height: 8px;
+    margin: 8px auto 0;
+    border-radius: 3px;
+    background: var(--gold);
+    animation: ipDot 1.8s ease-in-out infinite;
+}
+
+@keyframes ipDot { 0% { transform: translateY(0); opacity: 1; } 80%, 100% { transform: translateY(14px); opacity: 0; } }
+
+/* ---------- بخش‌ها ---------- */
+.ip-sec { padding: 70px 0 10px; }
+
+.ip-head { text-align: center; margin-bottom: 34px; }
+
+.ip-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.ip-eyebrow::before, .ip-eyebrow::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    margin: 0 10px;
+    vertical-align: middle;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.ip-eyebrow::after { transform: scaleX(-1); }
+
+.ip-head h2 {
+    font-size: clamp(26px, 4.2vw, 40px);
+    font-weight: 900;
+    line-height: 1.5;
+    color: #fff;
+}
+
+.ip-head p {
+    max-width: 640px;
+    margin: 8px auto 0;
+    color: var(--muted);
+    line-height: 1.95;
+}
+
+/* ---------- کارت‌های شیشه‌ای با نور دنبال موس ---------- */
+.spot {
+    position: relative;
+    border-radius: 24px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08);
+    overflow: hidden;
+}
+
+.spot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(243, 215, 126, .16), transparent 60%);
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.spot:hover::before { opacity: 1; }
+
+.spot > * { position: relative; }
+
+/* ---------- معرفی دو مدل ---------- */
+.ip-models, .ip-chips, .ip-verdict {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ip-model { padding: 30px 28px 26px; }
+
+.ip-model-badge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1b1204;
+    background: linear-gradient(180deg, #F3D77E, #B58A2B);
+}
+
+.ip-model-badge-pro { color: #fff; background: linear-gradient(180deg, #4F8FD8, #24508F); }
+
+.ip-model h3 {
+    direction: ltr;
+    text-align: right;
+    font-size: 30px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.4;
+}
+
+.ip-model h3 em { font-style: normal; color: var(--gold); }
+
+.ip-model > p { margin-top: 8px; color: var(--muted); line-height: 2; font-size: 15px; }
+
+.ip-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ip-stats > div {
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .03);
+}
+
+.ip-stats dt { font-size: 12.5px; color: var(--muted); }
+.ip-stats dd { margin-top: 2px; font-size: 24px; font-weight: 900; color: var(--gold-2); line-height: 1.5; }
+.ip-stats dd small { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+.ip-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+.ip-tags li {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #F3E3A6;
+    direction: ltr;
+}
+
+/* ---------- تراشه‌ها ---------- */
+.ip-chip { padding: 26px 26px 24px; }
+
+.ip-chip-art {
+    position: relative;
+    width: min(250px, 66%);
+    aspect-ratio: 1;
+    margin: 0 auto 10px;
+}
+
+.ip-chip-art img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+    mix-blend-mode: screen;
+    animation: ipPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes ipPulse {
+    0%, 100% { filter: brightness(1) saturate(1); transform: scale(1); }
+    50%      { filter: brightness(1.18) saturate(1.15); transform: scale(1.035); }
+}
+
+/* حلقه مداری دور تراشه */
+.ip-orbit {
+    position: absolute;
+    inset: -12px;
+    z-index: 2;
+    border-radius: 28px;
+    padding: 2px;
+    background: conic-gradient(from var(--ang), transparent 0 70%, #FFE9A0 90%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: ipSpin 5s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(232, 205, 121, .8));
+}
+
+.ip-orbit-blue {
+    background: conic-gradient(from var(--ang), transparent 0 70%, #9AD1FF 90%, transparent 100%);
+    filter: drop-shadow(0 0 8px rgba(110, 180, 255, .8));
+    animation-direction: reverse;
+}
+
+.ip-chip h3 { text-align: center; font-size: 28px; font-weight: 900; color: #fff; margin-top: 8px; direction: ltr; }
+.ip-chip h3 small { display: block; font-size: 13.5px; color: var(--gold); font-weight: 800; direction: rtl; }
+
+.ip-list { margin-top: 16px; display: grid; gap: 9px; }
+
+.ip-list li {
+    position: relative;
+    padding-right: 22px;
+    color: #D3DAE6;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.ip-list li::before {
+    content: "";
+    position: absolute;
+    right: 2px;
+    top: .78em;
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(232, 205, 121, .7);
+}
+
+.ip-list b { color: var(--gold-2); direction: ltr; unicode-bidi: isolate; }
+
+.ip-bars { margin-top: 20px; display: grid; gap: 10px; }
+
+.ip-bars::before {
+    content: attr(data-note);
+    font-size: 12.5px;
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.ip-bar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .07);
+}
+
+.ip-bar > span, .ip-bar > b { position: relative; z-index: 1; }
+.ip-bar > b { color: #fff; }
+
+.ip-bar i {
+    position: absolute;
+    inset: 0;
+    width: var(--v);
+    right: 0;
+    left: auto;
+    background: linear-gradient(270deg, rgba(232, 205, 121, .55), rgba(181, 138, 43, .12));
+    transform-origin: right center;
+    transform: scaleX(0);
+    transition: transform 1.5s cubic-bezier(.16, 1, .3, 1) .5s;
+}
+
+.ip-bar-blue i { background: linear-gradient(270deg, rgba(110, 180, 255, .6), rgba(36, 80, 143, .15)); }
+
+.in .ip-bar i { transform: scaleX(1); }
+
+.ip-fine { margin-top: 12px; font-size: 12.5px; line-height: 1.9; color: #8E99AB; }
+.ip-center { text-align: center; }
+
+/* ---------- اندازه ---------- */
+.ip-size { padding: 28px 24px 26px; }
+
+.ip-seg {
+    position: relative;
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(5, 13, 25, .6);
+}
+
+.ip-seg button {
+    position: relative;
+    z-index: 1;
+    min-width: 124px;
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: color .35s ease;
+}
+
+.ip-seg-wide button { min-width: 150px; direction: ltr; }
+.ip-seg button[aria-selected="true"] { color: #1b1204; }
+
+.ip-seg-thumb {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    right: 4px;
+    width: calc(50% - 4px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #F3D77E, #B58A2B);
+    box-shadow: 0 6px 18px rgba(212, 175, 55, .35);
+    transition: transform .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.ip-seg[data-pos="1"] .ip-seg-thumb { transform: translateX(-100%); }
+
+.ip-size-stage {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 36px;
+    height: 250px;
+    margin-top: 26px;
+    border-bottom: 1px solid var(--line);
+}
+
+.ip-scr {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    padding-bottom: 12px;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, .28);
+    background:
+        radial-gradient(circle at 30% 20%, rgba(243, 215, 126, .35), transparent 55%),
+        linear-gradient(160deg, #162B49, #08162A);
+    box-shadow: 0 0 30px rgba(232, 205, 121, .12), inset 0 0 24px rgba(0, 0, 0, .5);
+    transition: width .9s cubic-bezier(.34, 1.3, .64, 1), height .9s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+.ip-scr span { font-size: 18px; font-weight: 900; color: var(--gold-2); }
+
+.ip-scr-mini { width: calc(8.5 * 0.6 * var(--k, 22px)); height: calc(8.5 * 0.8 * var(--k, 22px)); }
+.ip-scr-pro  { width: calc(var(--dia, 11) * 0.6 * var(--k, 22px)); height: calc(var(--dia, 11) * 0.8 * var(--k, 22px)); border-color: rgba(120, 180, 255, .55); }
+
+.ip-weights { display: grid; gap: 12px; margin-top: 22px; }
+
+.ip-w { display: grid; grid-template-columns: 110px 1fr 84px; align-items: center; gap: 12px; font-size: 14px; }
+.ip-w > span { color: var(--muted); direction: ltr; text-align: right; }
+.ip-w > b { color: var(--gold-2); font-weight: 900; }
+
+.ip-wbar { height: 12px; border-radius: 99px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+
+.ip-wbar i {
+    display: block;
+    height: 100%;
+    margin-right: 0;
+    width: calc(var(--w) / 600 * 100%);
+    margin-left: auto;
+    border-radius: 99px;
+    background: linear-gradient(270deg, #F3D77E, #B58A2B);
+    transform-origin: right;
+    transition: width 1s cubic-bezier(.34, 1.2, .64, 1);
+}
+
+.ip-wbar-pro i { background: linear-gradient(270deg, #8EC3FF, #2F63A8); }
+
+.ip-size-text { margin-top: 18px; color: var(--muted); line-height: 2; text-align: center; font-size: 15px; }
+
+/* ---------- مشخصات ---------- */
+.ip-specs { padding: 26px 22px 24px; }
+
+.ip-specs-body {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.ip-tabs { display: grid; align-content: start; gap: 6px; }
+
+.ip-tabs button {
+    position: relative;
+    padding: 11px 16px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 14.5px;
+    font-weight: 800;
+    text-align: right;
+    cursor: pointer;
+    transition: all .35s cubic-bezier(.34, 1.4, .64, 1);
+}
+
+.ip-tabs button:hover { color: #fff; transform: translateX(-4px); }
+
+.ip-tabs button[aria-selected="true"] {
+    color: #1b1204;
+    background: linear-gradient(180deg, #F3D77E, #B58A2B);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, .3);
+    transform: translateX(-8px);
+}
+
+.ip-panel {
+    min-height: 330px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(5, 13, 25, .55);
+}
+
+.ip-panel.swap { animation: ipSlice .75s cubic-bezier(.65, 0, .2, 1); }
+
+@keyframes ipSlice {
+    0%   { clip-path: inset(0 0 0 100%); opacity: 0; }
+    100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+.ip-panel h3 { font-size: 20px; font-weight: 900; color: var(--gold-2); margin-bottom: 10px; }
+
+.ip-kv > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .1);
+    font-size: 14.5px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: ipFade .6s ease forwards;
+    animation-delay: calc(var(--r) * .06s + .2s);
+}
+
+.ip-kv dt { color: var(--muted); flex-shrink: 0; }
+.ip-kv dd { color: #fff; font-weight: 700; text-align: left; direction: ltr; unicode-bidi: plaintext; }
+.ip-kv dd.fa { direction: rtl; text-align: left; }
+
+.ip-note {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: rgba(232, 205, 121, .06);
+    color: #E6D9A8;
+    font-size: 13.5px;
+    line-height: 1.95;
+}
+
+/* ---------- قلم ---------- */
+.ip-pencil {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 34px;
+    align-items: center;
+}
+
+.ip-pencil-img {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+    background: #000;
+}
+
+.ip-pencil-img img { display: block; width: 100%; height: auto; }
+
+.ip-pencil-txt h2 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; color: #fff; line-height: 1.6; }
+.ip-pencil-txt > p { margin-top: 8px; color: var(--muted); line-height: 2; }
+
+/* ---------- جدول مقایسه ---------- */
+.ip-cmp { padding: 24px 22px 22px; }
+
+.ip-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+
+.ip-filters button {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.ip-filters button:hover { transform: translateY(-2px); color: #fff; }
+
+.ip-filters button[aria-selected="true"] {
+    color: #1b1204;
+    border-color: #FFF1B5;
+    background: linear-gradient(180deg, #F3D77E, #B58A2B);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, .3);
+}
+
+.ip-cmp-head, .ip-row {
+    display: grid;
+    grid-template-columns: minmax(96px, .9fr) 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.ip-cmp-head { padding-bottom: 12px; border-bottom: 1px solid var(--line); text-align: center; }
+.ip-cmp-head img { display: block; height: 78px; width: auto; margin: 0 auto 6px; }
+.ip-cmp-head b { display: block; color: #fff; font-size: 15px; direction: ltr; }
+.ip-cmp-head i { font-style: normal; color: var(--gold); font-size: 13px; font-weight: 800; }
+
+.ip-row {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+    opacity: 0;
+    transform: translateX(30px);
+    animation: ipRow .6s cubic-bezier(.16, 1, .3, 1) forwards;
+    animation-delay: calc(var(--r) * .05s);
+}
+
+@keyframes ipRow { to { opacity: 1; transform: none; } }
+
+.ip-row > span { color: var(--muted); font-size: 14px; font-weight: 700; }
+
+.ip-row > div {
+    position: relative;
+    padding: 9px 10px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #fff;
+    font-weight: 700;
+    transition: background .4s ease, box-shadow .4s ease;
+}
+
+.ip-row > div.win {
+    background: linear-gradient(180deg, rgba(243, 215, 126, .2), rgba(181, 138, 43, .06));
+    box-shadow: inset 0 0 0 1px rgba(243, 215, 126, .55), 0 0 22px rgba(232, 205, 121, .14);
+    color: #FFF1B5;
+}
+
+.ip-row > div.win::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: var(--gold-2);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.ip-win-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 6px;
+    transform: rotate(45deg);
+    background: var(--gold-2);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+/* ---------- نتیجه ---------- */
+.ip-choice { padding: 26px 26px 24px; }
+.ip-choice h3 { font-size: 20px; font-weight: 900; color: var(--gold-2); }
+.ip-choice-pro h3 { color: #A9D2FF; }
+.ip-choice-pro .ip-list li::before { background: #7DB9FF; box-shadow: 0 0 8px rgba(110, 180, 255, .7); }
+
+.ip-fam {
+    max-width: 560px;
+    margin: 26px auto 0;
+    padding: 20px 24px;
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.ip-fam h3 { text-align: center; font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+
+.ip-fam-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.ip-fam-row span { color: var(--muted); direction: ltr; }
+.ip-fam-row b { color: #fff; direction: ltr; }
+.ip-fam-hot { background: rgba(232, 205, 121, .1); box-shadow: inset 0 0 0 1px rgba(232, 205, 121, .4); }
+.ip-fam-hot b, .ip-fam-hot span { color: #FFF1B5; }
+
+.ip-back { margin-top: 34px; text-align: center; }
+
+/* ---------- موبایل ---------- */
+@media (max-width: 860px) {
+    .ip-models, .ip-chips, .ip-verdict, .ip-pencil { grid-template-columns: 1fr; }
+    .ip-specs-body { grid-template-columns: 1fr; }
+    .ip-tabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 6px; }
+    .ip-tabs button { white-space: nowrap; }
+    .ip-tabs button:hover, .ip-tabs button[aria-selected="true"] { transform: none; }
+    .ip-stage { min-height: 400px; }
+}
+
+@media (max-width: 520px) {
+    .ip-model { padding: 24px 18px 20px; }
+    .ip-stats dd { font-size: 20px; }
+    .ip-size { padding: 22px 14px; }
+    .ip-w { grid-template-columns: 84px 1fr 66px; gap: 8px; font-size: 13px; }
+    .ip-size-stage { --k: 17px; height: 240px; gap: 22px; }
+    .ip-panel { padding: 16px; }
+    .ip-kv > div { flex-direction: column; gap: 0; }
+    .ip-kv dd { text-align: right; }
+    .ip-cmp { padding: 18px 12px; }
+    .ip-row > div, .ip-row > span { font-size: 12.5px; }
+    .ip-cmp-head img { height: 58px; }
+    .ip-seg button { min-width: 0; padding: 9px 14px; }
+    .ip-seg-wide button { font-size: 12.5px; }
+}
+
+/* ---------- بدون انیمیشن ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .ip *, .ip *::before, .ip *::after { animation: none !important; transition: none !important; }
+    .rv { opacity: 1; transform: none; filter: none; clip-path: none; }
+    .split .w > span { transform: none; }
+    .ip-dev { clip-path: none; }
+    .ip-horizon { transform: none; }
+    .ip-kicker, .ip-lead, .ip-scroll, .ip-kv > div, .ip-row { opacity: 1; transform: none; }
+    .ip-bar i { transform: scaleX(1); }
+    .ip-halo, .ip-orbit { display: none; }
+}
+
+/* محو شدن لبه‌های عکس تراشه در پس‌زمینه کارت */
+.ip-chip-art img {
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 74%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 74%);
+    border-radius: 0;
+}
+
+@media (max-width: 600px) {
+    .ip { overflow-x: clip; }
+    .ip-stage { gap: 14px; min-height: 320px; }
+    .ip-dev-mini img { height: 190px; }
+    .ip-dev-pro  img { height: 224px; }
+    .ip-tag { bottom: -44px; padding: 5px 11px; }
+    .ip-tag b { font-size: 12.5px; }
+    .ip-tag i { font-size: 11.5px; }
+}
+
+/* مقایسه اندازه با عکس خود دستگاه‌ها */
+.ip-size-stage { height: 290px; gap: 44px; padding-bottom: 6px; }
+
+.ip-scr,
+.ip-scr-mini,
+.ip-scr-pro {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transition: none;
+}
+
+.ip-scr-mini { --dia: 8.5; }
+
+.ip-scr img {
+    display: block;
+    width: auto;
+    height: calc(var(--dia, 11) * 0.8 * var(--k, 22px));
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55));
+    transition: height .9s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+.ip-scr span {
+    padding: 2px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(5, 13, 25, .6);
+    font-size: 15px;
+}
+
+@media (max-width: 520px) {
+    .ip-size-stage { height: 250px; gap: 26px; }
+}
+
+/* =====================================================
+   آرشیو آیپدها به تفکیک سال
+   ستون سال‌ها سمت چپ، محصولات سمت راست (صفحه RTL است)
+===================================================== */
+.ip-years {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 22px;
+    padding: 24px 22px;
+}
+
+.ip-ypanel { grid-column: 1; grid-row: 1; min-height: 360px; }
+.ip-ynav   { grid-column: 2; grid-row: 1; display: grid; align-content: start; gap: 8px; }
+
+.ip-ybtn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .03);
+    color: var(--muted);
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all .35s cubic-bezier(.34, 1.4, .64, 1);
+}
+
+.ip-ybtn b { font-size: 26px; font-weight: 900; line-height: 1.3; }
+.ip-ybtn small { font-size: 12px; font-weight: 700; }
+.ip-ybtn:hover { color: #fff; transform: translateX(6px); border-color: rgba(243, 215, 126, .6); }
+.ip-ybtn:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+.ip-ybtn[aria-selected="true"] {
+    color: #1b1204;
+    border-color: #FFF1B5;
+    background: linear-gradient(180deg, #F3D77E, #B58A2B);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, .3);
+    transform: translateX(8px);
+}
+
+.ip-ypanel.swap { animation: ipSlice .75s cubic-bezier(.65, 0, .2, 1); }
+
+.ip-yhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.ip-yhead h3 { font-size: 24px; font-weight: 900; color: #fff; }
+.ip-yhead h3 span { color: var(--gold-2); }
+.ip-yhead p { color: var(--muted); font-size: 13.5px; }
+
+.ip-ygrid { display: grid; gap: 16px; }
+
+.ip-ydev {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(5, 13, 25, .55);
+}
+
+.ip-yart { display: grid; place-items: center; min-height: 140px; }
+.ip-yart img { display: block; max-width: 100%; max-height: 170px; width: auto; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .55)); }
+
+/* وقتی عکس دستگاه نیست: قاب ساده با نام تراشه */
+.ip-yfake {
+    display: grid;
+    place-items: center;
+    width: 112px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, .25);
+    background: radial-gradient(circle at 30% 20%, rgba(243, 215, 126, .3), transparent 55%), linear-gradient(160deg, #162B49, #08162A);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, .5);
+}
+.ip-yfake i { font-style: normal; direction: ltr; font-size: 13px; font-weight: 900; color: var(--gold-2); text-align: center; padding: 0 6px; }
+
+.ip-ybody h3 { direction: ltr; text-align: right; font-size: 22px; font-weight: 900; color: #fff; line-height: 1.5; }
+.ip-ybody h3 em { font-style: normal; color: var(--gold); }
+.ip-ybody .ip-model-badge { margin-bottom: 6px; }
+.ip-ydate { color: var(--gold); font-size: 13px; font-weight: 800; margin-top: 2px; }
+.ip-ybody > p:not(.ip-ydate) { margin-top: 6px; color: var(--muted); font-size: 14.5px; line-height: 1.95; }
+
+.ip-ystats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ip-ystats > div { padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); }
+.ip-ystats dt { font-size: 11.5px; color: var(--muted); }
+.ip-ystats dd { font-size: 14px; font-weight: 800; color: var(--gold-2); }
+
+.ip-ylink { display: inline-block; margin-top: 12px; color: var(--gold-2); font-weight: 800; font-size: 14px; text-decoration: none; }
+.ip-ylink:hover { color: #fff; }
+
+.ip-yempty { padding: 60px 10px; text-align: center; color: var(--muted); line-height: 2; }
+
+@media (max-width: 860px) {
+    .ip-years { grid-template-columns: 1fr; padding: 18px 14px; }
+    .ip-ynav { grid-column: 1; grid-row: 1; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; padding-bottom: 6px; }
+    .ip-ypanel { grid-row: 2; min-height: 0; }
+    .ip-ybtn { padding: 8px 18px; }
+    .ip-ybtn b { font-size: 20px; }
+    .ip-ybtn:hover, .ip-ybtn[aria-selected="true"] { transform: none; }
+}
+
+@media (max-width: 520px) {
+    .ip-ydev { grid-template-columns: 1fr; text-align: center; }
+    .ip-ybody h3 { text-align: center; }
+    .ip-ystats, .ip-tags { justify-content: center; }
+}
+
+/* ---------- مشخصات کامل داخل کارت هر آیپد ---------- */
+.ip-ydev.has-specs { align-items: start; }
+.ip-ydev.has-specs .ip-yart { position: sticky; top: 90px; }
+.ip-yspecs { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.ip-yspecs h4 { font-size: 16px; font-weight: 900; color: var(--gold-2); margin-bottom: 10px; }
+.ip-ygroup { margin-top: 12px; }
+.ip-ygroup h5 { font-size: 13.5px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.ip-ygroup dl { display: grid; gap: 4px; }
+.ip-ygroup dl > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 7px 12px; border-radius: 10px; background: rgba(255, 255, 255, .03); }
+.ip-ygroup dt { color: var(--muted); font-size: 13px; }
+.ip-ygroup dd { color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.8; }
+@media (max-width: 520px) {
+    .ip-ydev.has-specs .ip-yart { position: static; }
+    .ip-ygroup dl > div { grid-template-columns: 1fr; gap: 0; text-align: right; }
+}
+
+/* ستون سال‌ها هنگام اسکرول بالای صفحه بماند + جهت درست متن‌های ترکیبی */
+.ip-ynav { position: sticky; top: 90px; align-self: start; }
+.ip-ygroup dd { unicode-bidi: plaintext; text-align: right; }
+@media (max-width: 860px) { .ip-ynav { position: static; } }
+
+/* ===== مرور آیپدها به تفکیک مدل (ستون چپ) ===== */
+.ip-ynav { gap: 14px; }
+.ip-ngrp { display: grid; gap: 7px; }
+.ip-ngrp h4 { display: flex; flex-direction: column; gap: 1px; padding: 0 4px 4px; border-bottom: 1px solid rgba(243, 215, 126, .28); }
+.ip-ngrp h4 b { font-size: 17px; font-weight: 900; color: var(--gold-2); text-align: right; }
+.ip-ngrp h4 small { font-size: 11.5px; color: var(--muted); }
+.ip-ydevbtn { display: grid; gap: 2px; text-align: right; }
+.ip-ydevbtn .ip-yb-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ip-ydevbtn b { font-size: 18px; }
+.ip-hot, .ip-last { font-style: normal; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.ip-hot { color: #1a1204; background: linear-gradient(135deg, #fff1b5, #e2bc55); box-shadow: 0 0 12px rgba(243, 215, 126, .55); animation: ipHot 2.2s ease-in-out infinite; }
+.ip-last { color: var(--gold-2); border: 1px solid rgba(243, 215, 126, .5); }
+@keyframes ipHot { 50% { box-shadow: 0 0 20px rgba(243, 215, 126, .9); } }
+.ip-yart { position: relative; }
+.ip-yart { align-content: start; gap: 12px; }
+.ip-yyear { position: static; display: grid; justify-items: center; padding: 6px 12px; border-radius: 14px; background: rgba(5, 13, 25, .75); border: 1px solid rgba(243, 215, 126, .5); backdrop-filter: blur(6px); }
+.ip-yyear small { font-size: 10.5px; color: var(--muted); }
+.ip-yyear b { font-size: 20px; font-weight: 900; color: var(--gold-2); line-height: 1.2; }
+@media (max-width: 860px) {
+    .ip-ynav { grid-auto-flow: column; grid-auto-columns: max-content; gap: 10px; }
+    .ip-ngrp { grid-auto-flow: column; grid-auto-columns: max-content; align-items: stretch; }
+    .ip-ngrp h4 { border-bottom: 0; justify-content: center; }
+}

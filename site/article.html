@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقاله | Apply</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css?v=contact5">
+    <script src="extra.js?v=contact4" defer></script>
+    <script src="card-glow.js?v=4" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="brand-banner">
+            <img src="images/apply-logo.png" alt="Apply Logo" class="brand-logo">
+            <div class="brand-content">
+                <h1 aria-label="Apply">
+                    <span aria-hidden="true">A</span><span aria-hidden="true">p</span><span aria-hidden="true">p</span><span aria-hidden="true">l</span><span aria-hidden="true">y</span>
+                </h1>
+                <p>دنیای آموزش آیفون</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="index.html#tip">ترفندهای آیفون</a>
+            <a href="index.html#tutorials">آموزش iOS</a>
+            <a href="index.html#products">جدیدترین گوشی اپل</a>
+            <a href="index.html#news">اخبار و ویدئوها</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="article-wrap">
+            <div class="article-view" id="article-view"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© تمامی حقوق برای Apply محفوظ است.</p>
+        <span>Designed with Apply</span>
+        <a class="footer-mail" href="mailto:applya2lass@gmail.com">applya2lass@gmail.com</a>
+    </footer>
+
+    <script>
+        /* محتوای مقاله‌ها: برای افزودن مقاله جدید، یک بخش دیگر به این لیست اضافه کن */
+        const ARTICLES = {
+            1: {
+                tag: "باتری",
+                title: "قاتل سلامت باتری آیفون!",
+                lead: "باتری آیفون با گذر زمان فرسوده می‌شود، اما چند عادت اشتباه این روند را سریع‌تر می‌کند.",
+                sections: [
+                    { h: "گرما دشمن اول باتری", p: "شارژ زیر نور مستقیم خورشید، داخل ماشین گرم یا همراه با کاور ضخیم و بازی سنگین، دمای گوشی را بالا می‌برد. گرمای زیاد برای باتری لیتیوم‌یونی بیشترین آسیب را دارد." },
+                    { h: "شارژ بهینه را روشن کن", p: "به Settings، بعد Battery و سپس Battery Health & Charging برو و Optimized Battery Charging را روشن کن. آیفون یاد می‌گیرد کی شارژ می‌کنی و شارژ کامل را تا نزدیک زمان برداشتن گوشی عقب می‌اندازد." },
+                    { h: "از صفر تا صد نرو", p: "خالی شدن کامل باتری یا ماندن طولانی روی ۱۰۰٪ فشار بیشتری وارد می‌کند. اگر می‌توانی، بیشتر وقت‌ها شارژ را بین حدود ۲۰ تا ۸۰ درصد نگه دار." },
+                    { h: "حالت کم‌مصرف و بررسی مصرف", p: "در همان بخش Battery می‌توانی ببینی کدام برنامه‌ها بیشترین مصرف را دارند. برای روزهای شلوغ، Low Power Mode را روشن کن." },
+                    { h: "از سلامت باتری خبر بگیر", p: "در Battery Health & Charging عددی به نام Maximum Capacity را می‌بینی. هرچه به ۱۰۰٪ نزدیک‌تر باشد، باتری سالم‌تر است." }
+                ]
+            },
+            2: {
+                tag: "ترفند",
+                title: "تنظیمات مخفی آیفون",
+                lead: "چند قابلیت مفید که در تنظیمات و سیستم پنهان شده‌اند و خیلی‌ها نمی‌شناسند.",
+                sections: [
+                    { h: "Back Tap؛ ضربه روی پشت گوشی", p: "به Settings، Accessibility، Touch و سپس Back Tap برو. برای دو یا سه ضربه روی پشت گوشی می‌توانی کاری مثل اسکرین‌شات، چراغ‌قوه یا اجرای یک میانبر تعیین کنی." },
+                    { h: "کیبورد را تبدیل به ترک‌پد کن", p: "هنگام تایپ، انگشتت را روی space نگه دار و حرکت بده. کیبورد حروفش را پنهان می‌کند و می‌توانی نشانگر متن را دقیق جابه‌جا کنی." },
+                    { h: "لرزاندن گوشی برای برگرداندن متن", p: "اگر متنی را پاک کردی، گوشی را بلرزان تا گزینه Undo Typing ظاهر شود." },
+                    { h: "تنظیمات جداگانه برای هر برنامه", p: "در Accessibility گزینه Per-App Settings را پیدا کن. اینجا می‌توانی برای هر برنامه اندازه متن، حرکت و چند مورد دیگر را جدا تنظیم کنی." }
+                ]
+            },
+            3: {
+                tag: "iOS",
+                title: "قابلیت‌های جدید iOS",
+                lead: "هر نسخه iOS قابلیت‌هایی دارد که در نگاه اول دیده نمی‌شوند. اینجا یاد می‌گیری چطور آن‌ها را پیدا کنی.",
+                sections: [
+                    { h: "اول نسخه گوشی‌ات را ببین", p: "به Settings، General و سپس About برو تا نسخه iOS خودت را ببینی. قابلیت‌ها بسته به مدل گوشی و نسخه سیستم‌عامل ممکن است فرق کنند." },
+                    { h: "قبل از به‌روزرسانی", p: "از اطلاعاتت نسخه پشتیبان بگیر، گوشی را روی شارژ بگذار، به وای‌فای وصل شو و فضای خالی کافی داشته باش. بعد از Settings، General و Software Update نسخه جدید را نصب کن." },
+                    { h: "تغییرات را کجا ببینم؟", p: "بعد از نصب، آیفون معمولاً صفحه‌ای از قابلیت‌های تازه را نشان می‌دهد. توضیحات رسمی هر نسخه هم در بخش Software Update و سایت اپل هست." },
+                    { h: "شخصی‌سازی را امتحان کن", p: "صفحه قفل، حالت‌های تمرکز (Focus)، ویجت‌ها و میانبرها (Shortcuts) از بهترین جاها برای شروع هستند. چند دقیقه وقت بگذار و گوشی را مطابق سلیقه‌ات بچین." }
+                ]
+            }
+        };
+
+        (function () {
+            const params = new URLSearchParams(location.search);
+            let id = parseInt(params.get("id"), 10);
+            if (!ARTICLES[id]) id = 1;
+
+            const a = ARTICLES[id];
+            const total = Object.keys(ARTICLES).length;
+            const prev = id > 1 ? id - 1 : null;
+            const next = id < total ? id + 1 : null;
+
+            document.title = a.title + " | Apply";
+
+            const esc = function (s) {
+                return String(s).replace(/[&<>"]/g, function (c) {
+                    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+                });
+            };
+
+            let html = '<span class="badge">' + esc(a.tag) + '</span>' +
+                       '<h1>' + esc(a.title) + '</h1>' +
+                       '<p class="lead">' + esc(a.lead) + '</p>';
+
+            a.sections.forEach(function (s) {
+                html += '<h2>' + esc(s.h) + '</h2><p>' + esc(s.p) + '</p>';
+            });
+
+            html += '<div class="article-nav">' +
+                '<a class="pill" href="index.html#tutorials">بازگشت به آموزش‌ها</a>' +
+                (prev ? '<a class="pill" href="article.html?id=' + prev + '">مقاله قبلی</a>' : '') +
+                (next ? '<a class="pill" href="article.html?id=' + next + '">مقاله بعدی</a>' : '') +
+                '</div>';
+
+            document.getElementById("article-view").innerHTML = html;
+        })();
+    </script>
+
+</body>
+</html>

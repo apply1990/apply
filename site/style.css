@@ -1,0 +1,2289 @@
+
+/* =====================================
+   APPLY WEBSITE - PREMIUM DESIGN
+   Navy | Mirror Gold | Chrome Silver
+===================================== */
+
+/* 1. رنگ‌های اصلی سایت */
+:root {
+    --navy: #050D19;
+    --navy-light: #10233D;
+    --gold: #D4AF37;
+    --silver: #C5CAD3;
+    --white: #F5F5F5;
+
+    --gold-metal: linear-gradient(
+        180deg,
+        #FFF8D9 0%,
+        #E8CD79 15%,
+        #A77C19 32%,
+        #FFF1A8 48%,
+        #B58A2B 65%,
+        #F9E5A0 82%,
+        #98701D 100%
+    );
+
+    --chrome-metal: linear-gradient(
+        180deg,
+        #FFFFFF 0%,
+        #9DA8B7 25%,
+        #F8FAFF 45%,
+        #788596 65%,
+        #E8EDF4 85%,
+        #8995A5 100%
+    );
+}
+
+/* 2. تنظیمات عمومی */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--white);
+    font-family: Tahoma, Arial, sans-serif;
+    line-height: 1.8;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(39, 71, 112, 0.35),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 55%,
+            rgba(212, 175, 55, 0.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #030914,
+            #0A192C 50%,
+            #071426
+        );
+
+    background-attachment: fixed;
+}
+
+/* =====================================
+   3. سربرگ یکپارچه و تصویری
+===================================== */
+
+.site-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    width: 100%;
+    min-height: 220px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    padding: 30px 5%;
+
+    /* تصویر بنر در پس‌زمینه */
+    background:
+    linear-gradient(
+        90deg,
+        rgba(3, 10, 21, 0.48),
+        rgba(5, 15, 29, 0.35),
+        rgba(3, 10, 21, 0.52)
+    ),
+    url("images/apply-banner.png") center center / cover no-repeat;
+
+    border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* لایه شیشه‌ای و نور روی سربرگ */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(255, 255, 255, 0.10),
+            transparent 35%,
+            rgba(212, 175, 55, 0.08) 70%,
+            transparent
+        );
+
+    backdrop-filter: blur(0px);
+}
+
+/* انعکاس نور متحرک */
+.site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 42%,
+        rgba(255, 255, 255, 0.13) 50%,
+        transparent 58%,
+        transparent 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+
+    animation: header-shine 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes header-shine {
+    0%, 40% {
+        background-position: 100% 0;
+    }
+
+    75%, 100% {
+        background-position: 0% 0;
+    }
+}
+
+/* بخش لوگو و نام برند */
+.brand-banner {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 22px;
+
+    background: rgba(5, 13, 25, 0.48);
+    border: 1px solid rgba(225, 195, 110, 0.35);
+    border-radius: 18px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* تصویر لوگو */
+.brand-logo {
+    display: block;
+
+    width: 100px;
+    height: 100px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 0 8px rgba(212, 175, 55, 0.45))
+        drop-shadow(0 5px 12px rgba(0, 0, 0, 0.5));
+}
+
+/* نوشته‌های برند */
+.brand-content h1 {
+    margin: 0;
+
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    background: var(--gold-metal);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 2px 5px rgba(212, 175, 55, 0.25));
+}
+
+.brand-content p {
+    margin: 0;
+    color: #E1D5B5;
+    font-size: 14px;
+}
+
+/* منوی سایت */
+.site-header nav {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.site-header nav a {
+    position: relative;
+
+    padding: 10px 15px;
+
+    color: #F3F1EA;
+    text-decoration: none;
+    font-size: 14px;
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 10px;
+
+    background: rgba(4, 12, 24, 0.42);
+
+    backdrop-filter: blur(8px);
+
+    transition: all 0.3s ease;
+}
+
+.site-header nav a:hover {
+    color: #FFF1B5;
+
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.13);
+
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.2),
+        inset 0 0 12px rgba(212, 175, 55, 0.08);
+
+    transform: translateY(-3px);
+}
+
+/* =====================================
+   4. بخش معرفی اصلی
+===================================== */
+
+main {
+    width: min(1200px, 92%);
+    margin: 45px auto;
+}
+
+main > section:first-child {
+    position: relative;
+    overflow: hidden;
+
+    padding: 65px 35px;
+    margin-bottom: 55px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 43, 70, 0.88),
+            rgba(5, 14, 27, 0.96)
+        );
+
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+main > section:first-child::before {
+    content: "";
+    position: absolute;
+
+    top: -100px;
+    right: -100px;
+
+    width: 300px;
+    height: 300px;
+
+    background: radial-gradient(
+        circle,
+        rgba(212, 175, 55, 0.14),
+        transparent 70%
+    );
+
+    pointer-events: none;
+}
+
+main > section:first-child h2 {
+    position: relative;
+
+    color: #F3D77E;
+    font-size: clamp(25px, 4vw, 38px);
+}
+
+main > section:first-child p {
+    position: relative;
+
+    max-width: 750px;
+    margin: 15px auto 30px;
+
+    color: var(--silver);
+    font-size: 17px;
+}
+
+main > section:first-child a {
+    position: relative;
+    display: inline-block;
+
+    padding: 12px 30px;
+
+    color: #17120A;
+    font-weight: bold;
+    text-decoration: none;
+
+    background: var(--gold-metal);
+    border: 1px solid #F8E29A;
+    border-radius: 10px;
+
+    box-shadow:
+        0 5px 20px rgba(212, 175, 55, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.7);
+
+    transition: all 0.3s ease;
+}
+
+main > section:first-child a:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 30px rgba(212, 175, 55, 0.4),
+        inset 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+/* =====================================
+   5. عنوان آخرین آموزش‌ها
+===================================== */
+
+main > section:nth-child(2) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+main > section:nth-child(2) > h2 {
+    grid-column: 1 / -1;
+
+    margin-bottom: 5px;
+
+    font-size: 28px;
+
+    background: var(--gold-metal);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* =====================================
+   6. کارت‌های آموزش
+===================================== */
+
+article {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+
+    padding: 26px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.075),
+            rgba(255, 255, 255, 0.015)
+        );
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    transition: all 0.35s ease;
+}
+
+article::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.7),
+        transparent
+    );
+}
+
+article h3 {
+    color: #EBD17F;
+    font-size: 19px;
+}
+
+article p {
+    color: var(--silver);
+}
+
+article a {
+    color: #F2D77D;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+article a:hover {
+    color: white;
+}
+
+article:hover {
+    transform: translateY(-7px);
+
+    border-color: #F1D77F;
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(212, 175, 55, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* =====================================
+   7. پایین سایت
+===================================== */
+
+footer {
+    margin-top: 70px;
+    padding: 25px 15px;
+
+    text-align: center;
+
+    color: #AEB8C7;
+
+    background: rgba(3, 10, 20, 0.8);
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* =====================================
+   8. نمایشگرهای متوسط
+===================================== */
+
+@media (max-width: 1000px) {
+    .site-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    main > section:nth-child(2) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================
+   9. موبایل
+===================================== */
+
+@media (max-width: 600px) {
+    .site-header {
+        flex-direction: column;
+        padding: 25px 15px;
+        gap: 20px;
+    }
+
+    .brand-banner {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .brand-logo {
+        width: 85px;
+        height: 85px;
+    }
+
+    .site-header nav {
+        gap: 8px;
+    }
+
+    .site-header nav a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    main > section:first-child {
+        padding: 38px 18px;
+    }
+
+    main > section:first-child p {
+        font-size: 15px;
+    }
+
+    main > section:nth-child(2) {
+        grid-template-columns: 1fr;
+    }
+}/* طلای شیشه‌ای مورب برای دکمه اصلی */
+
+main > section:first-child a {
+    background: linear-gradient(
+        45deg,
+        #A77C19 0%,
+        #D6B653 25%,
+        #FFF0B0 48%,
+        #E5C66B 70%,
+        #B58A2B 100%
+    );
+
+    color: #17120A;
+    border: 1px solid rgba(255, 245, 205, 0.9);
+
+    box-shadow:
+        0 5px 20px rgba(212, 175, 55, 0.25),
+        inset 0 1px 3px rgba(255, 255, 255, 0.7),
+        inset 0 -2px 4px rgba(110, 75, 10, 0.2);
+
+    transition: all 0.35s ease;
+}
+
+main > section:first-child a:hover {
+    background: linear-gradient(
+        45deg,
+        #BD963A 0%,
+        #E8D080 30%,
+        #FFF7D6 55%,
+        #E4C46A 78%,
+        #C39A36 100%
+    );
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 9px 28px rgba(212, 175, 55, 0.4),
+        inset 0 1px 4px rgba(255, 255, 255, 0.85);
+}
+/* =====================================
+   APPLY HEADER - FINAL LAYOUT
+===================================== */
+
+.site-header {
+    display: block;
+    position: relative;
+    overflow: visible;
+    min-height: 230px;
+    padding: 30px 0 0;
+    margin-bottom: 75px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.85);
+}
+
+/* پلاک Apply در یک پنجم سمت راست */
+.site-header .brand-banner {
+    position: absolute;
+    z-index: 5;
+    right: 10%;
+    bottom: 0;
+    transform: translate(50%, 50%);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+
+    width: max-content;
+    max-width: 36%;
+    margin: 0;
+    padding: 12px;
+
+    background: #050D19;
+    border: 1px solid rgba(225, 195, 110, 0.65);
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* لوگو */
+.site-header .brand-logo {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+}
+
+/* نوشته‌های برند */
+.site-header .brand-content {
+    min-width: 0;
+}
+
+.site-header .brand-content h1 {
+    font-size: clamp(20px, 2.5vw, 36px);
+}
+
+.site-header .brand-content p {
+    font-size: clamp(10px, 1vw, 14px);
+    white-space: nowrap;
+}
+
+/* منو در سمت چپ و روی خط */
+.site-header nav {
+    position: absolute;
+    z-index: 5;
+    left: 3%;
+    bottom: 0;
+    transform: translateY(50%);
+
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: 72%;
+    gap: clamp(4px, 0.7vw, 12px);
+}
+
+/* دکمه‌های منو */
+.site-header nav a {
+    position: relative;
+    z-index: 6;
+    flex-shrink: 1;
+    white-space: nowrap;
+
+    padding: clamp(6px, 0.8vw, 10px)
+             clamp(6px, 1vw, 15px);
+
+    font-size: clamp(10px, 1vw, 14px);
+    background: #050D19;
+}
+
+/* پنجره‌های متوسط */
+@media (min-width: 601px) and (max-width: 1000px) {
+
+    .site-header {
+        min-height: 210px;
+        margin-bottom: 65px;
+    }
+
+    .site-header .brand-banner {
+        gap: 7px;
+        padding: 8px;
+        max-width: 38%;
+    }
+
+    .site-header .brand-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .site-header nav {
+        left: 2%;
+        width: 73%;
+        gap: 4px;
+    }
+
+    .site-header nav a {
+        padding: 6px 7px;
+        font-size: 11px;
+    }
+}
+
+/* =====================================
+   اصلاح هدر در موبایل (باید آخر فایل باشد)
+===================================== */
+
+@media (max-width: 600px) {
+
+    .site-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+
+        min-height: 0;
+        padding: 25px 10px 20px;
+        margin-bottom: 35px;
+    }
+
+    .site-header .brand-banner {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        transform: none;
+
+        max-width: 92%;
+        padding: 10px;
+    }
+
+    .site-header .brand-logo {
+        width: 55px;
+        height: 55px;
+    }
+
+    .site-header .brand-content h1 {
+        font-size: 26px;
+    }
+
+    .site-header .brand-content p {
+        font-size: 12px;
+    }
+
+    .site-header nav {
+        position: static;
+        transform: none;
+
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .site-header nav a {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =====================================
+   حذف پس‌زمینه عکس لوگو داخل پلاک
+===================================== */
+
+.site-header .brand-logo {
+    mix-blend-mode: lighten;
+    filter: contrast(1.6) brightness(1.1);
+}
+
+/* =====================================
+   هایلایت متحرک روی پلاک لوگو و دکمه‌های منو
+   (حرکت از راست به چپ)
+===================================== */
+
+/* برش نور داخل شکل پلاک و دکمه‌ها */
+.site-header .brand-banner,
+.site-header nav a {
+    overflow: hidden;
+}
+
+/* لایه نور */
+.site-header .brand-banner::after,
+.site-header nav a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: linear-gradient(
+        105deg,
+        transparent 0%,
+        transparent 40%,
+        rgba(255, 255, 255, 0.24) 50%,
+        transparent 60%,
+        transparent 100%
+    );
+    background-size: 300% 100%;
+    background-position: 0% 0;
+
+    animation: ui-shine 9s ease-in-out infinite;
+}
+
+/* حرکت نور: ۴۰٪ اول صبر، بعد عبور سریع */
+@keyframes ui-shine {
+    0%, 40% {
+        background-position: 0% 0;
+    }
+
+    60%, 100% {
+        background-position: 100% 0;
+    }
+}
+
+/* پلاک لوگو اول، بعد دکمه‌ها از راست به چپ پشت سر هم */
+.site-header .brand-banner::after {
+    animation-delay: 0s;
+}
+
+.site-header nav a:nth-child(1)::after {
+    animation-delay: 0.2s;
+}
+
+.site-header nav a:nth-child(2)::after {
+    animation-delay: 0.4s;
+}
+
+.site-header nav a:nth-child(3)::after {
+    animation-delay: 0.6s;
+}
+
+.site-header nav a:nth-child(4)::after {
+    animation-delay: 0.8s;
+}
+
+.site-header nav a:nth-child(5)::after {
+    animation-delay: 1s;
+}
+/* =====================================
+   حرف‌های Apply: هر حرف جدا (برای حرکت هنگام هاور)
+===================================== */
+
+.site-header .brand-content h1 {
+    direction: ltr;          /* ترتیب حروف A-p-p-l-y درست بماند */
+    text-align: right;       /* مثل قبل سمت راست بماند */
+    background: none;        /* طلایی را به خود حرف‌ها می‌دهیم */
+}
+
+.site-header .brand-content h1 span {
+    display: inline-block;
+
+    background: var(--gold-metal);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* =====================================
+   پلاک لوگو: حرکت هنگام رفتن موس روی آن
+===================================== */
+
+.site-header .brand-banner {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.site-header .brand-banner:hover {
+    transform: translate(50%, calc(50% - 4px)) scale(1.04);
+
+    box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.6),
+        0 0 24px rgba(212, 175, 55, 0.22);
+}
+
+/* لوگو کمی کج و بزرگ می‌شود */
+.site-header .brand-logo {
+    transition: transform 0.5s ease;
+}
+
+.site-header .brand-banner:hover .brand-logo {
+    transform: rotate(-6deg) scale(1.08);
+}
+
+/* حروف Apply کمی به‌هم می‌ریزند: بالا، پایین، کج، کوچک و بزرگ */
+.site-header .brand-banner:hover h1 span:nth-child(1) {
+    transform: translateY(-6px) rotate(-12deg) scale(1.15);
+}
+
+.site-header .brand-banner:hover h1 span:nth-child(2) {
+    transform: translateY(5px) rotate(9deg) scale(0.88);
+}
+
+.site-header .brand-banner:hover h1 span:nth-child(3) {
+    transform: translateY(-4px) rotate(-7deg) scale(1.2);
+}
+
+.site-header .brand-banner:hover h1 span:nth-child(4) {
+    transform: translateY(6px) rotate(11deg) scale(0.9);
+}
+
+.site-header .brand-banner:hover h1 span:nth-child(5) {
+    transform: translateY(-5px) rotate(-10deg) scale(1.12);
+}
+
+/* =====================================
+   دکمه‌های منو: افکت حبابی هنگام هاور
+===================================== */
+
+.site-header nav a {
+    border-radius: 12px;
+
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-radius 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.site-header nav a:hover {
+    transform: translateY(-3px) scale(1.07);
+    border-radius: 999px;
+
+    background: #10233D;
+    color: #FFF1B5;
+    border-color: rgba(212, 175, 55, 0.8);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        0 0 16px rgba(212, 175, 55, 0.28);
+}
+
+/* =====================================
+   دکمه‌های منو زیر خط (فقط دسکتاپ و تبلت)
+===================================== */
+
+@media (min-width: 601px) {
+
+    .site-header {
+        margin-bottom: 100px;
+    }
+
+    .site-header nav {
+        transform: translateY(calc(100% + 14px));
+    }
+}
+
+/* =====================================
+   احترام به کاربرانی که انیمیشن نمی‌خواهند
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .brand-banner,
+    .site-header .brand-logo,
+    .site-header .brand-content h1 span,
+    .site-header nav a {
+        transition: none;
+    }
+}
+
+/* =====================================
+   بنر هدر: نسبت ابعاد ثابت (ظاهر شبیه زوم ۱۶۰ تا ۲۰۰ درصد)
+===================================== */
+
+@media (min-width: 601px) {
+    .site-header {
+        aspect-ratio: 5.4 / 1;
+        min-height: 220px;
+        max-height: 480px;
+    }
+}
+
+/* =====================================
+   دکمه «مشاهده آموزش‌ها»: افکت حبابی مثل دکمه‌های منو
+===================================== */
+
+main > section:first-child a {
+    border-radius: 12px;
+
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-radius 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+main > section:first-child a:hover {
+    transform: translateY(-4px) scale(1.07);
+    border-radius: 999px;
+
+    box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.4),
+        0 0 22px rgba(212, 175, 55, 0.45),
+        inset 0 1px 4px rgba(255, 255, 255, 0.85);
+}
+
+/* احترام به کاربرانی که انیمیشن نمی‌خواهند */
+@media (prefers-reduced-motion: reduce) {
+    main > section:first-child a {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   صفحه اصلی جدید: پس‌زمینه، دو ستون، بخش‌ها
+   (این بلوک باید آخر فایل باشد)
+===================================================== */
+
+/* ---------- رنگ طلایی روشن برای عنوان‌ها ---------- */
+:root {
+    --gold-soft: linear-gradient(
+        180deg,
+        #FFF8D9 0%,
+        #F6E39A 45%,
+        #E2BC55 100%
+    );
+}
+
+/* ---------- ۱. پس‌زمینه روشن‌تر با درخشش ---------- */
+body {
+    background:
+        radial-gradient(
+            ellipse at 12% 8%,
+            rgba(120, 175, 255, 0.40),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 88% 30%,
+            rgba(212, 175, 55, 0.22),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 20% 85%,
+            rgba(70, 150, 220, 0.32),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #0C2A52 0%,
+            #17457F 45%,
+            #0F325E 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* نور بسیار ملایمی که آهسته روی کل صفحه می‌گذرد */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        115deg,
+        transparent 0%,
+        transparent 38%,
+        rgba(255, 255, 255, 0.07) 50%,
+        transparent 62%,
+        transparent 100%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0;
+
+    animation: page-shine 18s ease-in-out infinite alternate;
+}
+
+@keyframes page-shine {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: 0% 0;
+    }
+}
+
+/* ---------- ۲. چیدمان دو ستونی ---------- */
+/* در صفحه راست‌به‌چپ، ستون اول سمت راست و ستون دوم سمت چپ است */
+.page-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 30px;
+    align-items: start;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    min-width: 0;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* سایدبار در مانیتورهای بلند هنگام اسکرول همراه تو می‌آید */
+@media (min-width: 1001px) and (min-height: 820px) {
+    .sidebar {
+        position: sticky;
+        top: 20px;
+    }
+}
+
+/* ---------- ۳. سطح مشترک همه کارت‌ها ---------- */
+article,
+.feature-card,
+.product-card,
+.tip,
+.ios-world,
+.why-item,
+.news-list a,
+.side-box {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(6, 16, 32, 0.78),
+            rgba(12, 30, 56, 0.62)
+        );
+
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 30px rgba(2, 8, 20, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---------- ۴. عنوان بخش‌ها ---------- */
+.section-title {
+    position: relative;
+
+    margin: 0 0 22px;
+    padding-bottom: 12px;
+
+    font-size: clamp(22px, 3vw, 30px);
+
+    background: var(--gold-soft);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    width: 70px;
+    height: 3px;
+    border-radius: 3px;
+
+    background: var(--gold-metal);
+}
+
+/* ---------- ۵. برچسب کوچک طلایی ---------- */
+
+/* ---------- ۵. برچسب کوچک طلایی ---------- */
+
+.badge,
+.news-tag {
+    display: inline-block;
+    flex-shrink: 0;
+
+    padding: 5px 14px;
+
+    color: #17243a;
+    font-size: 12px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        110deg,
+        #806b43 0%,
+        #c6ad78 25%,
+        #e1d0a5 50%,
+        #b79a62 75%,
+        #806b43 100%
+    );
+
+    border: 1px solid rgba(230, 210, 165, 0.65);
+    border-radius: 999px;
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.35),
+        0 2px 8px rgba(0,0,0,0.2);
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.badge:hover,
+.news-tag:hover {
+    background: linear-gradient(
+        110deg,
+        #c5a66b,
+        #f0dfb5,
+        #c5a66b
+    );
+
+    box-shadow:
+        0 0 14px rgba(218, 185, 120, 0.55),
+        inset 0 1px 3px rgba(255,255,255,0.5);
+
+    transform: translateY(-2px);
+}
+
+
+/* ---------- ۶. دکمه حبابی (مثل منوی بالا) ---------- */
+
+.pill {
+    display: inline-block;
+
+    padding: 10px 18px;
+
+    color: #F3F1EA;
+    font-size: 14px;
+    text-decoration: none;
+
+    background: #08162B;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+
+    transition:
+        transform 3ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-radius 0.08s ease,
+        background 0.08s ease,
+        color 0.08s ease,
+        border-color 0.08s ease,
+        box-shadow 0.08s ease;
+}
+
+.pill:hover {
+    transform: translateY(-3px) scale(1.06);
+    border-radius: 999px;
+
+    color: #FFF1B5;
+    background: #10233D;
+    border-color: rgba(212, 175, 55, 0.8);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        0 0 16px rgba(212, 175, 55, 0.28);
+}
+
+
+/* ---------- ۷. کادر عکس‌ها ---------- */
+.media-box {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(120, 175, 255, 0.38),
+            rgba(8, 22, 44, 0.60) 72%
+        );
+}
+
+.media-box img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+
+    object-fit: contain;
+}
+
+/* اگر فایل عکس پیدا نشد: فقط یک کادر با نوشته نمایش داده می‌شود */
+.media-box.no-img img {
+    display: none;
+}
+
+.media-box.no-img::before {
+    content: attr(data-label);
+
+    padding: 10px;
+
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- ۸. محصولات جدید ---------- */
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+}
+
+.feature-media {
+    aspect-ratio: 16 / 7;
+}
+
+.feature-text {
+    padding: 4px 8px 8px;
+}
+
+.feature-text h3 {
+    margin: 12px 0 6px;
+    color: #F3D77E;
+    font-size: 22px;
+}
+
+.feature-text p {
+    margin: 0 0 16px;
+    color: var(--silver);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.product-card {
+    display: block;
+    padding: 16px;
+
+    color: inherit;
+    text-decoration: none;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.product-card .media-box {
+    aspect-ratio: 4 / 3;
+}
+
+.product-card h3 {
+    margin: 14px 0 4px;
+    color: #EBD17F;
+    font-size: 18px;
+}
+
+.product-card p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 14px;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    border-color: #F1D77F;
+
+    box-shadow:
+        0 18px 40px rgba(2, 8, 20, 0.45),
+        0 0 24px rgba(212, 175, 55, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- ۹. جدیدترین آموزش‌ها ---------- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* ---------- ۱۰. ترفند هفته ---------- */
+.tip {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 26px;
+}
+
+.tip-badge {
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    width: 84px;
+    height: 84px;
+
+    font-size: 40px;
+
+    background: rgba(5, 13, 25, 0.75);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 28px rgba(212, 175, 55, 0.35),
+        inset 0 0 14px rgba(212, 175, 55, 0.15);
+}
+
+.tip-body h2 {
+    margin: 10px 0 8px;
+    color: #F7E7A6;
+    font-size: clamp(20px, 2.6vw, 26px);
+}
+
+.tip-body p {
+    margin: 0 0 16px;
+    color: var(--silver);
+}
+
+/* ---------- ۱۱. دنیای iOS ---------- */
+.ios-world {
+    padding: 26px;
+}
+
+.ios-world .lead {
+    margin: 0 0 18px;
+    color: var(--silver);
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- ۱۲. چرا اپل ---------- */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.why-item {
+    padding: 22px;
+}
+
+.why-icon {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 30px;
+}
+
+.why-item h3 {
+    margin: 0 0 6px;
+    color: #EBD17F;
+    font-size: 18px;
+}
+
+.why-item p {
+    margin: 0;
+    color: var(--silver);
+    font-size: 14px;
+}
+
+/* ---------- ۱۳. اخبار ---------- */
+.news-list {
+    display: grid;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.news-list a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 18px;
+
+    color: #F3F1EA;
+    text-decoration: none;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.news-list a:hover {
+    transform: translateY(-3px);
+    border-color: #F1D77F;
+
+    box-shadow:
+        0 14px 32px rgba(2, 8, 20, 0.4),
+        0 0 20px rgba(212, 175, 55, 0.18);
+}
+
+/* ---------- ۱۴. سایدبار ---------- */
+.side-box {
+    padding: 18px;
+}
+
+.side-box h3 {
+    margin: 0 0 14px;
+    color: #F3D77E;
+    font-size: 18px;
+}
+
+.side-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 8px;
+    padding: 8px;
+
+    color: #F3F1EA;
+    text-decoration: none;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.side-item:hover {
+    transform: translateY(-2px);
+    background: rgba(212, 175, 55, 0.12);
+    border-color: rgba(212, 175, 55, 0.55);
+}
+
+.side-thumb {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+}
+
+.side-thumb img {
+    padding: 4px;
+}
+
+.side-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.side-box .pill {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* ---------- ۱۵. تبلت و موبایل ---------- */
+@media (max-width: 1000px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .side-box {
+        flex: 1 1 280px;
+    }
+}
+
+@media (max-width: 700px) {
+    .cards-grid,
+    .product-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tip {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .content {
+        gap: 38px;
+    }
+}
+
+/* ---------- ۱۶. احترام به کاربرانی که انیمیشن نمی‌خواهند ---------- */
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+
+    .pill,
+    .product-card,
+    .news-list a,
+    .side-item {
+        transition: none;
+    }
+}
+
+/* ===== Apply Luxury Metallic Background ===== */
+
+body {
+    background: linear-gradient(
+        110deg,
+        #06152b 0%,
+        #134158 24%,
+        #778391 40%,
+        #a3957a 51%,
+        #222d3d 66%,
+        #07162e 100%
+    );
+
+    background-size: 250% 250%;
+    background-attachment: fixed;
+    animation: applyMetalGradient 150s ease infinite;
+}
+
+@keyframes applyMetalGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== Move Sidebar Closer to Left ===== */
+
+@media (min-width: 992px) {
+    .sidebar {
+        transform: translateX(-18px);
+    }
+}
+
+
+/* =========================================
+   APPLY - LUXURY HERO METALLIC DESIGN
+========================================= */
+
+.hero {
+    background:
+        linear-gradient(
+            115deg,
+            #07172e 0%,
+            #142b49 30%,
+            #8b929b 48%,
+            #b18b49 58%,
+            #1b3554 76%,
+            #07172e 100%
+        );
+
+    border: 1px solid rgba(210, 180, 120, 0.55);
+    border-radius: 22px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.35),
+        inset 0 1px 2px rgba(220, 220, 220, 0.35),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* =========================================
+   NEW APPLE PRODUCTS - DARK IMAGE BLENDING
+========================================= */
+
+.new-products .feature-media,
+.new-products .media-box {
+    background: linear-gradient(
+        135deg,
+        #6799df,
+        #e9ecf0,
+        #ffffff
+    );
+
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.new-products .feature-media img,
+.new-products .media-box img {
+    mix-blend-mode: multiply;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   GOLD METALLIC BUTTONS - NO BROWN
+========================================= */
+
+.hero a,
+.new-products a,
+.pill,
+.tip-badge,
+.news-tag {
+    background: linear-gradient(
+        110deg,
+        #99753b 0%,
+        #c6a45e 22%,
+        #f0d99b 40%,
+        #c29d5e 58%,
+        #e0c27c 76%,
+        #c0955d 100%
+    );
+
+    color: #101d30 !important;
+    border: 1px solid rgba(235, 210, 155, 0.8);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 3px 12px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+/* Gold shine on hover */
+
+.hero a:hover,
+.new-products a:hover,
+.pill:hover,
+.tip-badge:hover,
+.news-tag:hover {
+    background: linear-gradient(
+        110deg,
+        #b18b49,
+        #f4e2b3,
+        #c49c53
+    );
+
+    box-shadow:
+        0 0 16px rgba(215, 180, 105, 0.35),
+        inset 0 1px 3px rgba(255, 255, 255, 0.5);
+
+    transform: translateY(-2px);
+}
+
+
+/* Align tutorial cards and their buttons */
+
+#tutorials article {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+#tutorials article a {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.badge,
+.news-tag {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.badge:hover,
+.news-tag:hover {
+    background: linear-gradient(
+        110deg,
+        #c5a66b,
+        #f0dfb5,
+        #c5a66b
+    );
+
+    box-shadow:
+        0 0 14px rgba(218, 185, 120, 0.55),
+        inset 0 1px 3px rgba(255,255,255,0.5);
+
+    transform: translateY(-2px);
+}
+
+
+/* APPLY - FAST PILL RETURN */
+
+.side-box a.pill {
+    transition:
+        transform 0.12s ease-out,
+        border-radius 0.12s ease-out,
+        background 0.12s ease-out,
+        color 0.12s ease-out,
+        border-color 0.12s ease-out,
+        box-shadow 0.12s ease-out !important;
+}
+
+.side-box a.pill:hover {
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-radius 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+
+    transform: translateY(-3px) scale(1.06);
+    border-radius: 999px;
+}
+
+
+/* APPLY - FAST RETURN FOR CENTER CONTENT BUTTONS */
+
+
+/* APPLY - SMOOTH ENTER, INSTANT RETURN */
+
+.chips a.pill {
+    transition:
+        transform 0.05s ease-out,
+        border-radius 0.05s ease-out,
+        background 0.05s ease-out,
+        color 0.05s ease-out,
+        border-color 0.05s ease-out,
+        box-shadow 0.05s ease-out !important;
+}
+
+.chips a.pill:hover {
+    animation: chipsPillEnter 0.3s
+        cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes chipsPillEnter {
+    from {
+        transform: translateY(0) scale(1);
+        border-radius: 12px;
+    }
+
+    to {
+        transform: translateY(-3px) scale(1.06);
+        border-radius: 999px;
+    }
+}
+
+/* FAST RETURN - CONTINUE TIP BUTTON */
+
+a.pill[href="#"]:hover {
+    animation: chipsPillEnter 0.3s
+        cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+a.pill[href="#"] {
+    transition: all 0.05s ease-out !important;
+}
+
+/* انیمیشن چهار بلوک بخش چرا اپل را انتخاب کنیم؟ */
+
+.why-item {
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+
+    cursor: pointer;
+}
+
+.why-item:hover {
+    transform: translateY(-7px) scale(1.035);
+
+    background: linear-gradient(
+        135deg,
+        rgba(15, 39, 68, 0.98),
+        rgba(37, 57, 79, 0.98),
+        rgba(111, 88, 49, 0.45)
+    );
+
+    border-color: rgba(218, 185, 120, 0.8);
+
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.35),
+        0 0 18px rgba(218, 185, 120, 0.25),
+        inset 0 1px 3px rgba(255, 255, 255, 0.12);
+}
+
+/* حرکت ملایم آیکون‌ها */
+
+.why-item .why-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.why-item:hover .why-icon {
+    transform: scale(1.2) rotate(-8deg);
+}
+/* حاشیه نورانی آبی الکتریکی برای بلوک‌های Apply */
+
+article,
+.feature-card,
+.product-card,
+.tip,
+.ios-world,
+.why-item,
+.news-list a,
+.side-box,
+.hero {
+    border-color: rgba(65, 190, 255, 0.75) !important;
+
+    filter: drop-shadow(
+        0 0 5px rgba(40, 165, 255, 0.25)
+    );
+
+    transition:
+        border-color 0.3s ease,
+        filter 0.3s ease;
+}
+
+/* درخشش بیشتر هنگام رفتن موس روی بلوک‌ها */
+
+article:hover,
+.feature-card:hover,
+.product-card:hover,
+.tip:hover,
+.ios-world:hover,
+.why-item:hover,
+.news-list a:hover,
+.side-box:hover,
+.hero:hover {
+    border-color: #62D8FF !important;
+
+    filter: drop-shadow(0 0 7px rgba(45, 190, 255, 0.65))
+            drop-shadow(0 0 15px rgba(25, 145, 255, 0.35));
+}
+/* ظاهر متالیک سرمه‌ای برای کارت‌های محصولات */
+
+.product-grid .product-card {
+    background: linear-gradient(
+        135deg,
+        #091a32 0%,
+        #142f50 45%,
+        #0a1b34 100%
+    ) !important;
+
+    border: 1px solid rgba(75, 195, 255, 0.75) !important;
+
+    box-shadow:
+        0 0 8px rgba(40, 165, 255, 0.2),
+        inset 0 1px 3px rgba(255, 255, 255, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* افکت برق آبی هنگام حرکت موس */
+
+.product-grid .product-card:hover {
+    background: linear-gradient(
+        135deg,
+        #102a49 0%,
+        #1b4168 50%,
+        #122b49 100%
+    ) !important;
+
+    border-color: #65dcff !important;
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 0 10px rgba(65, 195, 255, 0.55),
+        0 0 24px rgba(35, 155, 255, 0.3),
+        inset 0 1px 5px rgba(255, 255, 255, 0.15);
+}
+/* انیمیشن نرم کارت‌های آموزش Apply */
+
+.cards-grid article {
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+
+    border: 1px solid rgba(75, 195, 255, 0.75);
+}
+
+/* حالت هاور */
+
+.cards-grid article:hover {
+    transform: translateY(-6px) scale(1.035);
+
+    border-color: #65dcff;
+
+    box-shadow:
+        0 0 10px rgba(65, 195, 255, 0.55),
+        0 0 24px rgba(35, 155, 255, 0.3),
+        inset 0 1px 5px rgba(255, 255, 255, 0.15);
+}
+/* نور نئونی منوی اصلی Apply */
+
+.site-header nav a {
+    transition: all 0.3s ease !important;
+}
+
+.site-header nav a:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.7),
+        0 0 16px rgba(35, 155, 255, 0.5),
+        0 0 28px rgba(35, 155, 255, 0.2);
+
+    filter: brightness(1.15);
+}
+/* درخشش دائمی و ظریف اطراف لوگو */
+
+/* هاله نئونی آبی اطراف مربع لوگوی Apply */
+
+.brand-logo {
+    filter:
+        drop-shadow(0 0 5px rgba(55, 190, 255, 0.65))
+        drop-shadow(0 0 13px rgba(35, 155, 255, 0.45))
+        drop-shadow(0 0 23px rgba(35, 155, 255, 0.25));
+
+    transition: filter 0.35s ease;
+}
+
+.brand-logo:hover {
+    filter:
+        drop-shadow(0 0 7px rgba(80, 215, 255, 0.9))
+        drop-shadow(0 0 18px rgba(35, 175, 255, 0.7))
+        drop-shadow(0 0 30px rgba(35, 155, 255, 0.45));
+}
+
+/* درخشش بیشتر هنگام رفتن موس روی لوگو */
+
+.brand-logo:hover {
+    filter:
+        drop-shadow(0 0 8px rgba(80, 210, 255, 0.85))
+        drop-shadow(0 0 20px rgba(35, 155, 255, 0.65))
+        drop-shadow(0 0 32px rgba(35, 155, 255, 0.3));
+}
+/* افکت نئون برای کل کادر لوگو و نوشته Apply */
+
+.brand-banner {
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.brand-banner:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.8),
+        0 0 16px rgba(35, 155, 255, 0.6),
+        0 0 30px rgba(35, 155, 255, 0.35);
+}
+/* حاشیه طلایی متالیک در حالت عادی منوی بالا */
+
+.site-header nav a {
+    border: 1px solid #c5a66b !important;
+
+    box-shadow:
+        0 0 4px rgba(197, 166, 107, 0.25),
+        inset 0 0 3px rgba(255, 225, 165, 0.12);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        filter 0.3s ease !important;
+}
+
+/* تبدیل حاشیه طلایی به نئون آبی هنگام هاور */
+
+.site-header nav a:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.7),
+        0 0 16px rgba(35, 155, 255, 0.5),
+        0 0 28px rgba(35, 155, 255, 0.2);
+
+    filter: brightness(1.15);
+}
+/* هویت متالیک یکپارچه کارت‌های Apply */
+
+.product-card,
+.cards-grid article,
+.why-item,
+.side-box,
+.tip,
+.ios-world,
+.news-list a {
+    border: 1px solid #c5a66b !important;
+
+    box-shadow:
+        0 0 4px rgba(197, 166, 107, 0.2),
+        inset 0 0 3px rgba(255, 225, 165, 0.1);
+
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+
+/* تبدیل طلایی به نئون آبی */
+
+.product-card:hover,
+.cards-grid article:hover,
+.why-item:hover,
+.side-box:hover,
+.tip:hover,
+.ios-world:hover,
+.news-list a:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.7),
+        0 0 16px rgba(35, 155, 255, 0.5),
+        0 0 28px rgba(35, 155, 255, 0.2);
+
+    transform: translateY(-6px);
+}
+/* حاشیه طلایی و نئون آبی بنر معرفی Apply */
+
+.hero {
+    border: 1px solid #c5a66b !important;
+
+    box-shadow:
+        0 0 4px rgba(197, 166, 107, 0.2),
+        inset 0 0 3px rgba(255, 225, 165, 0.1);
+
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+
+.hero:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.7),
+        0 0 16px rgba(35, 155, 255, 0.5),
+        0 0 28px rgba(35, 155, 255, 0.2);
+
+    transform: translateY(-6px);
+}
+/* حاشیه طلایی متالیک کارت جدیدترین آیفون */
+
+.feature-card {
+    border: 1px solid #c5a66b !important;
+
+    box-shadow:
+        0 0 4px rgba(197, 166, 107, 0.2),
+        inset 0 0 3px rgba(255, 225, 165, 0.1);
+
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+
+/* نئون آبی هنگام رفتن موس */
+
+.feature-card:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.7),
+        0 0 16px rgba(35, 155, 255, 0.5),
+        0 0 28px rgba(35, 155, 255, 0.2);
+
+    transform: translateY(-6px);
+}
+/* هماهنگ‌سازی کارت‌های اپل واچ، آیپاد و آیپد */
+
+.product-grid .product-card {
+    border: 1px solid #c5a66b !important;
+
+    box-shadow:
+        0 0 4px rgba(197, 166, 107, 0.2),
+        inset 0 0 3px rgba(255, 225, 165, 0.1);
+
+    transition:
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 0.3s ease,
+        box-shadow 0.3s ease !important;
+}
+
+/* تبدیل طلایی به نئون آبی */
+
+.product-grid .product-card:hover {
+    border-color: #65dcff !important;
+
+    box-shadow:
+        0 0 7px rgba(65, 195, 255, 0.7),
+        0 0 16px rgba(35, 155, 255, 0.5),
+        0 0 28px rgba(35, 155, 255, 0.2);
+
+    transform: translateY(-6px) scale(1.035);
+}
+/* ذره‌بین شیشه‌ای مخصوص بنر Apply */
+
+.brand-banner {
+    position: relative;
+    overflow: hidden;
+}
+/* ذره‌بین فقط برای پس‌زمینه سربرگ */
+
+.site-header {
+    position: relative;
+}
+
+.header-magnifier {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: none;
+    pointer-events: none;
+    z-index: 1;
+
+    background-repeat: no-repeat;
+
+    border: 2px solid #65dcff;
+
+    box-shadow:
+        0 0 8px rgba(65, 195, 255, 0.9),
+        0 0 20px rgba(35, 155, 255, 0.55),
+        inset 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ایمیل در پایین سایت */
+footer span { display: inline-block; }
+footer .footer-mail {
+    display: inline-block;
+    margin-inline-start: 14px;
+    color: #D4AF37;
+    text-decoration: none;
+    direction: ltr;
+}
+footer .footer-mail:hover { text-decoration: underline; }
+
+/* ===== بنر بالای صفحه: همان عکس بنرِ کارت صفحه اصلی ===== */
+.site-header.hdr-products,
+.site-header.hdr-update {
+    background-color: #030A15;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+.site-header.hdr-products { background-image: url("images/1.png?v=3"); }
+.site-header.hdr-update   { background-image: url("images/2.png"); }
+.site-header.hdr-accessories { background-image: url("images/3.png"); background-color: #030A15; background-position: center center; background-size: cover; background-repeat: no-repeat; }
+
+/* ===== نور چرخان دور کارت‌ها (card-glow.js) ===== */
+.cg-host { position: relative; }
+.cg {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    box-sizing: border-box;
+    padding: 2px;                         /* ضخامت نور */
+    pointer-events: none;
+    background-repeat: no-repeat;
+    /* فقط حلقه‌ی لبه دیده شود، نه داخل کارت */
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: cgFlick var(--cg-flick, 3.3s) steps(1, end) var(--cg-flick-delay, 0s) infinite;
+}
+/* سوسوی تند و نامنظم مثل برق */
+@keyframes cgFlick { 0%, 100% { opacity: 1; } 6% { opacity: .6; } 8% { opacity: 1; } 47% { opacity: .78; } 49% { opacity: 1; } 71% { opacity: .65; } 72% { opacity: 1; } }
+html[data-theme="light"] .cg { filter: brightness(.7) saturate(1.5); }
+@media (prefers-reduced-motion: reduce) { .cg { display: none; } }

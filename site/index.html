@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply | دنیای آموزش آیفون</title>
+    <meta name="description" content="Apply؛ مرجع آموزش آیفون، ترفندهای iOS، تنظیمات مخفی و معرفی اپلیکیشن‌های کاربردی.">
+
+    <!-- فونت‌ها -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="extra.css?v=contact5">
+    <script src="extra.js?v=contact4" defer></script>
+    <script src="card-glow.js?v=4" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+    <header class="site-header">
+        <div class="brand-banner">
+            <img src="images/apply-logo.png" alt="Apply Logo" class="brand-logo">
+            <div class="brand-content">
+                <h1 aria-label="Apply">
+                    <span aria-hidden="true">A</span><span aria-hidden="true">p</span><span aria-hidden="true">p</span><span aria-hidden="true">l</span><span aria-hidden="true">y</span>
+                </h1>
+                <p>دنیای آموزش آیفون</p>
+            </div>
+        </div>
+
+        <nav aria-label="منوی اصلی">
+            <a href="#main" aria-current="page">صفحه اصلی</a>
+            <a href="#tip">ترفندهای آیفون</a>
+            <a href="#tutorials">آموزش iOS</a>
+            <a href="#products">جدیدترین گوشی اپل</a>
+            <a href="#news">اخبار و ویدئوها</a>
+        </nav>
+    </header>
+
+    <!-- سه بنر تبلیغاتی: انیمیشن فقط روی خود عکس است -->
+    <div class="promo-banners">
+        <div class="promo">
+            <div class="promo-hit">
+                <a class="promo-img" href="new-products.html" aria-label="جدیدترین محصولات">
+                    <img src="images/1.png?v=3" width="1672" height="309" alt="محصولات اپل: مک‌بوک، آیفون، آیپد، ایرپاد و اپل واچ">
+                </a>
+            </div>
+            <div class="promo-cap">
+                <h2>جدیدترین محصولات</h2>
+                <p>مک‌بوک، آیفون، آیپد، ایرپاد و اپل واچ؛ تازه‌ترین محصولات اپل را اینجا ببین.</p>
+                <a class="promo-more" href="new-products.html">مشاهده ←</a>
+            </div>
+        </div>
+
+        <div class="promo">
+            <div class="promo-hit">
+                <a class="promo-img" href="latest-update.html" aria-label="آخرین آپدیت">
+                    <img src="images/2.png" width="1672" height="298" alt="آخرین به‌روزرسانی iOS 26" loading="lazy">
+                </a>
+            </div>
+            <div class="promo-cap">
+                <h2>آخرین آپدیت</h2>
+                <p>ببین با آپدیت‌های جدید آیفون چه چیزهایی اضافه شده؛ ظاهر تازه، قابلیت‌های هوشمندتر و تغییرات کاربردی در عکس، پیام‌ها و نقشه.</p>
+                <a class="promo-more" href="latest-update.html">مشاهده ←</a>
+            </div>
+        </div>
+
+        <div class="promo">
+            <div class="promo-hit">
+                <a class="promo-img" href="accessories.html" aria-label="اکسسوری و لوازم جانبی">
+                    <img src="images/3.png" width="1672" height="314" alt="لوازم جانبی اپل" loading="lazy">
+                </a>
+            </div>
+            <div class="promo-cap">
+                <h2>اکسسوری و لوازم جانبی</h2>
+                <p>ایرپاد، اپل پنسیل، شارژر مغناطیسی و کابل؛ هر چیزی که تجربه آیفون و آیپدت را کامل‌تر می‌کند.</p>
+                <a class="promo-more" href="accessories.html">مشاهده ←</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <span class="hero-eyebrow">مرجع آموزش آیفون</span>
+                <h2 id="hero-title">آیفونت رو بیشتر بشناس!</h2>
+                <p>
+                    به Apply خوش اومدی!
+                    اینجا قراره آیفون رو زیر و رو کنیم؛
+                    از تنظیمات مخفی تا ترفندهای کاربردی و قابلیت‌های جدید iOS.
+                </p>
+
+                <div class="search-bar">
+                    <div class="search-field">
+                        <span class="search-icon" aria-hidden="true">🔍</span>
+                        <input type="search" id="site-search" placeholder="جستجو در آموزش‌ها، محصولات و اخبار..." autocomplete="off" aria-label="جستجو در سایت">
+                        <button type="button" class="search-clear" hidden aria-label="پاک کردن جستجو">×</button>
+                    </div>
+                    <p id="search-msg" aria-live="polite"></p>
+                </div>
+
+                <nav class="hero-jumps" aria-label="شروع سریع">
+                    <a href="#tutorials">مشاهده آموزش‌ها</a>
+                    <a href="#tip">ترفند هفته</a>
+                    <a href="#tutorials">جدیدترین آموزش‌ها</a>
+                    <a href="#products">محصولات اپل</a>
+                </nav>
+            </div>
+        </section>
+
+        <div class="page-layout">
+
+            <div class="content">
+
+                <section class="new-products" id="products">
+                    <h2 class="section-title">محصولات جدید اپل</h2>
+
+                    <div class="feature-card">
+                        <div class="media-box feature-media" data-label="جدیدترین آیفون">
+                            <img src="images/iphone-new.png" alt="جدیدترین آیفون"
+                                 onerror="this.parentElement.classList.add('no-img')">
+                        </div>
+                        <div class="feature-text">
+                            <span class="badge">جدید</span>
+                            <h3>جدیدترین آیفون</h3>
+                            <p>
+                                محصولات جدیدی که به خانواده آیفون اضافه شده؛
+                                مشخصات، قابلیت‌ها و تفاوت‌ها را اینجا ببین.
+                            </p>
+                            <a class="pill" href="#">اطلاعات بیشتر</a>
+                        </div>
+                    </div>
+
+                    <div class="product-grid">
+                        <a class="product-card" href="#">
+                            <div class="media-box" data-label="اپل واچ">
+                                <img src="images/apple-watch.png" alt="اپل واچ"
+                                     onerror="this.parentElement.classList.add('no-img')">
+                            </div>
+                            <h3>اپل واچ</h3>
+                            <p>ساعت هوشمند اپل؛ از پایش سلامت تا اعلان‌ها.</p>
+                        </a>
+
+                        <a class="product-card" href="#">
+                            <div class="media-box" data-label="ایرپاد">
+                                <img src="images/ipod.png" alt="ایرپاد"
+                                     onerror="this.parentElement.classList.add('no-img')">
+                            </div>
+                            <h3>ایرپاد</h3>
+                            <p>هدفون بی‌سیم اپل؛ صدای شفاف و اتصال سریع به آیفون.</p>
+                        </a>
+
+                        <a class="product-card" href="ipad.html">
+                            <div class="media-box" data-label="آیپد">
+                                <img src="images/ipads/air-m4/hero.png" alt="آیپد"
+                                     onerror="this.parentElement.classList.add('no-img')">
+                            </div>
+                            <h3>آیپد</h3>
+                            <p>تبلت‌های اپل برای کار، یادگیری و سرگرمی.</p>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="latest" id="tutorials">
+                    <h2 class="section-title">جدیدترین آموزش‌ها</h2>
+
+                    <div class="cards-grid">
+                        <article>
+                            <h3>قاتل سلامت باتری آیفون!</h3>
+                            <p>با تنظیمات درست، از سلامت باتری آیفونت بهتر محافظت کن.</p>
+                            <a href="article.html?id=1">مطالعه آموزش</a>
+                        </article>
+
+                        <article>
+                            <h3>تنظیمات مخفی آیفون</h3>
+                            <p>با چند قابلیت کمتر شناخته‌شده آیفون آشنا شو.</p>
+                            <a href="article.html?id=2">مطالعه آموزش</a>
+                        </article>
+
+                        <article>
+                            <h3>قابلیت‌های جدید iOS</h3>
+                            <p>تازه‌ترین امکانات سیستم‌عامل آیفون رو یاد بگیر.</p>
+                            <a href="article.html?id=3">مطالعه آموزش</a>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="tip" id="tip">
+                    <div class="tip-badge" aria-hidden="true">💡</div>
+                    <div class="tip-body">
+                        <span class="badge">ترفند هفته</span>
+                        <h2>دو ضربه روی پشت گوشی، یک میانبر فوری</h2>
+                        <p>
+                            در تنظیمات به بخش Accessibility برو، بعد Touch و سپس
+                            Back Tap را باز کن. می‌توانی برای دو یا سه ضربه روی
+                            پشت گوشی یک کار مثل اسکرین‌شات تعیین کنی.
+                        </p>
+                        <a class="pill" href="article.html?id=2">ادامه ترفند</a>
+                    </div>
+                </section>
+
+                <section class="ios-world" id="ios-world">
+                    <h2 class="section-title">دنیای iOS</h2>
+                    <p class="lead">
+                        iOS فقط یک سیستم‌عامل نیست؛ مجموعه‌ای از تنظیمات،
+                        قابلیت‌ها و میانبرهاست که اگر بشناسی، آیفونت را دقیقاً
+                        مطابق سلیقه خودت می‌کنی. از اینجا شروع کن:
+                    </p>
+                    <div class="chips">
+                        <a class="pill" href="#">تنظیمات و شخصی‌سازی</a>
+                        <a class="pill" href="#">حریم خصوصی و امنیت</a>
+                        <a class="pill" href="#">باتری و عملکرد</a>
+                        <a class="pill" href="#">دوربین و عکاسی</a>
+                        <a class="pill" href="#">میانبرها و اتوماسیون</a>
+                    </div>
+                </section>
+
+                <section class="why-apple" id="why-apple">
+                    <h2 class="section-title">چرا اپل را انتخاب کنیم؟</h2>
+                    <div class="why-grid">
+                        <div class="why-item">
+                            <span class="why-icon" aria-hidden="true">🔒</span>
+                            <h3>تمرکز بر حریم خصوصی</h3>
+                            <p>کنترل‌های مشخص برای دسترسی برنامه‌ها به اطلاعات و موقعیت تو.</p>
+                        </div>
+                        <div class="why-item">
+                            <span class="why-icon" aria-hidden="true">🔄</span>
+                            <h3>به‌روزرسانی‌های طولانی‌مدت</h3>
+                            <p>گوشی‌ها سال‌ها بعد از خرید هم به‌روزرسانی نرم‌افزاری می‌گیرند.</p>
+                        </div>
+                        <div class="why-item">
+                            <span class="why-icon" aria-hidden="true">🔗</span>
+                            <h3>هماهنگی بین دستگاه‌ها</h3>
+                            <p>آیفون، اپل واچ، آیپد و مک مثل یک مجموعه با هم کار می‌کنند.</p>
+                        </div>
+                        <div class="why-item">
+                            <span class="why-icon" aria-hidden="true">💎</span>
+                            <h3>ارزش بازفروش</h3>
+                            <p>محصولات اپل معمولاً در بازار دست‌دوم ارزش خود را بهتر نگه می‌دارند.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="news" id="news">
+                    <h2 class="section-title">اخبار و تغییرات دنیای iOS</h2>
+                    <ul class="news-list">
+                        <li><a href="article.html?id=3"><span class="news-tag">خبر</span><span class="news-title">آخرین نسخه iOS چه تغییراتی دارد؟ مرور سریع</span></a></li>
+                        <li><a href="article.html?id=3"><span class="news-tag">راهنما</span><span class="news-title">قبل از به‌روزرسانی iOS چه کارهایی باید انجام داد؟</span></a></li>
+                        <li><a href="article.html?id=3"><span class="news-tag">تغییرات</span><span class="news-title">قابلیت‌های کمتر دیده‌شده در نسخه‌های تازه iOS</span></a></li>
+                    </ul>
+                </section>
+
+            </div>
+
+            <aside class="sidebar">
+
+                <div class="side-box">
+                    <h3>محصولات جدید</h3>
+                    <a class="side-item" href="#">
+                        <span class="side-thumb media-box"><img src="images/iphone-new.png" alt="آیفون" onerror="this.parentElement.classList.add('no-img')"></span>
+                        <span class="side-name">آیفون</span>
+                    </a>
+                    <a class="side-item" href="#">
+                        <span class="side-thumb media-box"><img src="images/apple-watch.png" alt="اپل واچ" onerror="this.parentElement.classList.add('no-img')"></span>
+                        <span class="side-name">اپل واچ</span>
+                    </a>
+                    <a class="side-item" href="#">
+                        <span class="side-thumb media-box"><img src="images/ipod.png" alt="ایرپاد" onerror="this.parentElement.classList.add('no-img')"></span>
+                        <span class="side-name">ایرپاد</span>
+                    </a>
+                    <a class="side-item" href="ipad.html">
+                        <span class="side-thumb media-box"><img src="images/ipads/air-m4/hero.png" alt="آیپد" onerror="this.parentElement.classList.add('no-img')"></span>
+                        <span class="side-name">آیپد</span>
+                    </a>
+                </div>
+
+                <div class="side-box">
+                    <h3>دسترسی سریع</h3>
+                    <a class="pill" href="#tutorials">آموزش‌های آیفون</a>
+                    <a class="pill" href="#tip">ترفندهای مخفی</a>
+                    <a class="pill" href="#ios-world">اپلیکیشن‌های کاربردی</a>
+                    <a class="pill" href="#products">راهنمای خرید</a>
+                    <a class="pill" href="#news">اخبار و تغییرات</a>
+                </div>
+
+                <div class="side-box">
+                    <h3>خبرنامه Apply</h3>
+                    <form class="newsletter-form" novalidate>
+                        <p>ترفندهای جدید آیفون را ایمیلی بگیر.</p>
+                        <input type="email" placeholder="you@example.com" aria-label="ایمیل" autocomplete="email">
+                        <button type="submit" class="pill">عضویت</button>
+                        <div class="form-msg" aria-live="polite"></div>
+                    </form>
+                </div>
+
+            </aside>
+
+            <aside class="sidebar sidebar-right" aria-label="پیشنهادهای Apply">
+
+                <div class="side-box">
+                    <h3>پرطرفدارترین آموزش‌ها</h3>
+                    <a class="side-item" href="article.html?id=1">
+                        <span class="side-icon" aria-hidden="true">🔋</span>
+                        <span class="side-name">قاتل سلامت باتری آیفون!</span>
+                    </a>
+                    <a class="side-item" href="article.html?id=2">
+                        <span class="side-icon" aria-hidden="true">⚙️</span>
+                        <span class="side-name">تنظیمات مخفی آیفون</span>
+                    </a>
+                    <a class="side-item" href="article.html?id=3">
+                        <span class="side-icon" aria-hidden="true">📱</span>
+                        <span class="side-name">قابلیت‌های جدید iOS</span>
+                    </a>
+                </div>
+
+                <div class="side-box">
+                    <h3>نکته روز</h3>
+                    <p class="side-tip">برای عمر بیشتر باتری، از Settings به Battery برو و Optimized Battery Charging را روشن کن تا شارژ هوشمندانه‌تر انجام شود.</p>
+                    <a class="pill" href="article.html?id=1">ادامه نکته</a>
+                </div>
+
+                <div class="side-box">
+                    <h3>موضوعات</h3>
+                    <a class="pill" href="latest-update.html">آخرین آپدیت</a>
+                    <a class="pill" href="new-products.html">جدیدترین محصولات</a>
+                    <a class="pill" href="accessories.html">اکسسوری و لوازم جانبی</a>
+                    <a class="pill" href="#tip">ترفندهای مخفی</a>
+                </div>
+
+            </aside>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© تمامی حقوق برای Apply محفوظ است.</p>
+        <span>Designed with Apply</span>
+        <a class="footer-mail" href="mailto:applya2lass@gmail.com">applya2lass@gmail.com</a>
+    </footer>
+
+    <!-- اسکرول نرم -->
+    <script>
+        function smoothScrollTo(targetY, duration) {
+            const startY = window.pageYOffset;
+            const distance = targetY - startY;
+            let startTime = null;
+
+            function easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function step(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                window.scrollTo(0, startY + distance * easeInOutCubic(progress));
+                if (progress < 1) requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener("click", function (event) {
+                const id = link.getAttribute("href");
+
+                if (id === "#") {
+                    event.preventDefault();
+                    if (link.closest("nav")) smoothScrollTo(0, 900);
+                    return;
+                }
+
+                const target = document.querySelector(id);
+                if (target) {
+                    event.preventDefault();
+                    const targetY = target.getBoundingClientRect().top + window.pageYOffset - 20;
+                    smoothScrollTo(targetY, 900);
+                }
+            });
+        });
+    </script>
+
+    <!-- ذره‌بین بنر -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const header = document.querySelector(".site-header");
+            if (!header) return;
+
+            const lens = document.createElement("div");
+            lens.className = "header-magnifier";
+            header.appendChild(lens);
+
+            const zoom = 1.6;
+            const image = new Image();
+            image.src = "images/apply-banner.png";
+            image.onload = function () {
+                lens.style.backgroundImage = `url("${image.src}")`;
+            };
+
+            header.addEventListener("mousemove", function (event) {
+                const rect = header.getBoundingClientRect();
+                const excluded = event.target.closest(".brand-banner, .site-header nav, .menu-toggle");
+
+                if (excluded) { lens.style.display = "none"; return; }
+
+                if (event.clientX < rect.left || event.clientX > rect.right ||
+                    event.clientY < rect.top || event.clientY >= rect.bottom) {
+                    lens.style.display = "none";
+                    return;
+                }
+
+                if (!image.complete || !image.naturalWidth) { lens.style.display = "none"; return; }
+
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+                const radius = lens.offsetWidth / 2;
+
+                const scale = Math.max(rect.width / image.naturalWidth, rect.height / image.naturalHeight);
+                const baseWidth = image.naturalWidth * scale;
+                const baseHeight = image.naturalHeight * scale;
+                const offsetX = (rect.width - baseWidth) / 2;
+                const offsetY = (rect.height - baseHeight) / 2;
+
+                lens.style.display = "block";
+                lens.style.left = (x - radius) + "px";
+                lens.style.top = (y - radius) + "px";
+                lens.style.backgroundSize = `${baseWidth * zoom}px ${baseHeight * zoom}px`;
+                lens.style.backgroundPosition =
+                    `${radius - (x - offsetX) * zoom}px ${radius - (y - offsetY) * zoom}px`;
+            });
+
+            header.addEventListener("mouseleave", function () { lens.style.display = "none"; });
+        });
+    </script>
+
+</body>
+</html>
