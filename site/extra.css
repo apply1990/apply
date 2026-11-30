@@ -1871,3 +1871,111 @@ html[data-theme="light"] .cmp-feat ul, html[data-theme="light"] .cmp-vs-box p { 
 .cmp-panel .cmp-row .v.win  { color: #F3D77E; font-weight: 800; }
 html[data-theme="light"] .cmp-panel .cmp-row .v.win { color: #9a6f00; }
 html[data-theme="light"] .cmp-panel .cmp-row .v.lose { color: inherit; }
+
+/* =========================================
+   APPLY - RESPONSIVE BUTTON TEXT & LAYOUT
+   اصلاح سراسری دکمه‌ها در موبایل و دسکتاپ
+========================================= */
+
+/* جلوگیری از بیرون‌زدن محتوا از عرض صفحه */
+a,
+button {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* دکمه‌های متنی و لینک‌هایی که ظاهر دکمه دارند */
+a.pill,
+button.pill,
+.hero-jumps a,
+.hero-button,
+.promo-more,
+.site-header nav a,
+main > section:first-child a,
+.new-products a {
+    box-sizing: border-box;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    max-width: 100%;
+
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    line-height: 1.45;
+    font-size: clamp(13px, 2.5vw, 17px);
+}
+
+/* دکمه‌های بخش اصلی سایت */
+.hero-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 12px;
+    width: 100%;
+}
+
+.hero-jumps a {
+    flex: 1 1 150px;
+    padding: 12px 14px !important;
+}
+
+/* موبایل */
+@media (max-width: 600px) {
+
+    .hero-jumps {
+        gap: 10px;
+    }
+
+    .hero-jumps a {
+        flex: 1 1 calc(50% - 10px);
+        max-width: calc(50% - 5px);
+
+        padding: 12px 8px !important;
+        font-size: clamp(13px, 3.5vw, 16px);
+        line-height: 1.5;
+    }
+
+    a.pill,
+    button.pill,
+    .hero-button,
+    .promo-more,
+    main > section:first-child a,
+    .new-products a {
+        padding: 10px 14px;
+        font-size: clamp(13px, 3.5vw, 16px);
+        line-height: 1.5;
+    }
+
+    /* اگر دکمه‌ها در کارت یا فرم هستند،
+       اجازه نده متن از عرض کارت بیرون برود */
+    .product-card,
+    .feature-card,
+    .side-box,
+    article {
+        min-width: 0;
+    }
+
+    .product-card *,
+    .feature-card *,
+    .side-box *,
+    article * {
+        min-width: 0;
+    }
+}
+
+/* گوشی‌های خیلی باریک */
+@media (max-width: 360px) {
+
+    .hero-jumps a {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}
